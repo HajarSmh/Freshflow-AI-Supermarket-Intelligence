@@ -1,0 +1,333 @@
+product_id,product_name,category,shelf_life_days,storage_temp_c,foodkeeper_name,third_category_id
+4,Product 4,cat_29,2,4.0,Raw kabobs with vegetables,82
+5,Product 5,cat_31,4,4.0,Pizza,132
+6,Product 6,cat_20,7,4.0,Ham,170
+7,Product 7,cat_31,2,4.0,"Shrimp, crayfish",228
+8,Product 8,cat_25,4,4.0,Brussels sprouts,210
+9,Product 9,cat_31,14,4.0,Cream cheese,232
+11,Product 11,cat_18,4,4.0,Broth,86
+12,Product 12,cat_18,4,4.0,Broth,86
+14,Product 14,cat_31,4,4.0,Pork,227
+15,Product 15,cat_0,4,4.0,Pork,25
+16,Product 16,cat_8,4,4.0,Main dishes or meals,113
+17,Product 17,cat_20,10,4.0,"Artichokes, whole",172
+18,Product 18,cat_4,4,4.0,Beef,142
+19,Product 19,cat_4,4,4.0,Pork,81
+21,Product 21,cat_4,4,4.0,Pork,81
+23,Product 23,cat_4,4,4.0,Beef,58
+26,Product 26,cat_4,4,4.0,Beef,156
+27,Product 27,cat_4,10,4.0,Spaghetti squash,10
+38,Product 38,cat_5,4,4.0,Brussels sprouts,65
+41,Product 41,cat_4,4,4.0,Soy meat substitutes,77
+44,Product 44,cat_20,14,4.0,Olives,183
+53,Product 53,cat_0,14,4.0,Melons,135
+58,Product 58,cat_15,7,4.0,Ham,89
+60,Product 60,cat_21,4,4.0,Egg dishes,224
+61,Product 61,cat_21,4,4.0,Beef,16
+62,Product 62,cat_28,4,4.0,Broth,61
+63,Product 63,cat_28,14,4.0,Turnips,169
+67,Product 67,cat_18,14,4.0,Commercial brand vacuum-packed dinners,112
+70,Product 70,cat_4,4,4.0,Pork,81
+71,Product 71,cat_4,4,4.0,Ham,216
+72,Product 72,cat_25,14,4.0,Cream cheese,213
+74,Product 74,cat_21,4,4.0,Beef,16
+76,Product 76,cat_8,4,4.0,Main dishes or meals,113
+77,Product 77,cat_8,4,4.0,Main dishes or meals,113
+78,Product 78,cat_8,4,4.0,Edamame,114
+79,Product 79,cat_4,10,4.0,Spaghetti squash,10
+80,Product 80,cat_21,7,4.0,Vegetable stock/broth ,133
+88,Product 88,cat_4,10,4.0,Spaghetti squash,10
+90,Product 90,cat_4,4,4.0,Soy meat substitutes,77
+92,Product 92,cat_20,4,4.0,Beef,2
+93,Product 93,cat_21,14,4.0,Cottage cheese,223
+94,Product 94,cat_4,4,4.0,Ham,216
+98,Product 98,cat_0,2,4.0,Bok choy,27
+99,Product 99,cat_8,4,4.0,Ham,115
+100,Product 100,cat_11,6,4.0,Carrot juice,15
+104,Product 104,cat_20,4,4.0,Beef,2
+108,Product 108,cat_8,4,4.0,Main dishes or meals,113
+109,Product 109,cat_8,4,4.0,Main dishes or meals,113
+110,Product 110,cat_31,4,4.0,Goat,121
+114,Product 114,cat_10,4,4.0,Kale,72
+115,Product 115,cat_10,6,4.0,Bacon,181
+116,Product 116,cat_10,4,4.0,Lamb,177
+117,Product 117,cat_4,2,4.0,Taro,1
+118,Product 118,cat_4,4,4.0,Pork,180
+120,Product 120,cat_4,4,4.0,Beef,142
+121,Product 121,cat_30,7,4.0,Eggs,195
+122,Product 122,cat_20,7,4.0,Ham,127
+127,Product 127,cat_20,10,4.0,"Artichokes, whole",172
+129,Product 129,cat_10,6,4.0,Bacon,181
+132,Product 132,cat_20,2,4.0,Goose,166
+133,Product 133,cat_31,4,4.0,Cooked shellfish,73
+135,Product 135,cat_4,4,4.0,Ham ,167
+136,Product 136,cat_4,2,4.0,Turkey parts,161
+138,Product 138,cat_27,2,4.0,Chicken parts,126
+140,Product 140,cat_4,10,4.0,Spaghetti squash,10
+144,Product 144,cat_18,14,4.0,Commercial brand vacuum-packed dinners,112
+145,Product 145,cat_18,4,4.0,Main dishes or meals,110
+150,Product 150,cat_8,8,4.0,Cranberry sauce,116
+151,Product 151,cat_31,4,4.0,Pork,158
+155,Product 155,cat_11,6,4.0,Carrot juice,15
+166,Product 166,cat_20,6,4.0,Yuzu,59
+169,Product 169,cat_4,10,4.0,Spaghetti squash,174
+171,Product 171,cat_25,14,4.0,Cream cheese,213
+181,Product 181,cat_18,14,4.0,Commercial brand vacuum-packed dinners,112
+183,Product 183,cat_21,4,4.0,Beef,123
+190,Product 190,cat_4,2,4.0,Pork,131
+191,Product 191,cat_4,4,4.0,Pork,81
+192,Product 192,cat_8,4,4.0,Broth,9
+193,Product 193,cat_8,4,4.0,Edamame,114
+194,Product 194,cat_18,2,4.0,"Stuffed, raw chicken breasts",109
+200,Product 200,cat_8,4,4.0,Main dishes or meals,113
+201,Product 201,cat_8,4,4.0,Main dishes or meals,113
+206,Product 206,cat_21,7,4.0,Ham,76
+207,Product 207,cat_4,10,4.0,Celery,179
+209,Product 209,cat_4,2,4.0,Quail,149
+211,Product 211,cat_21,4,4.0,Beef,123
+212,Product 212,cat_20,4,4.0,Egg dishes,229
+213,Product 213,cat_4,4,4.0,Pork,81
+214,Product 214,cat_8,4,4.0,Broth,9
+215,Product 215,cat_4,2,4.0,Quail,149
+216,Product 216,cat_21,4,4.0,Beef,123
+218,Product 218,cat_8,4,4.0,Edamame,114
+219,Product 219,cat_8,4,4.0,Edamame,114
+220,Product 220,cat_8,4,4.0,Main dishes or meals,113
+222,Product 222,cat_21,1,4.0,Cream,215
+223,Product 223,cat_20,10,4.0,"Artichokes, whole",172
+224,Product 224,cat_16,6,4.0,Salsa,98
+226,Product 226,cat_16,7,4.0,Pate,101
+227,Product 227,cat_16,4,4.0,Veal,94
+228,Product 228,cat_16,5,4.0,Cucumbers,103
+229,Product 229,cat_4,4,4.0,Pork,81
+233,Product 233,cat_21,7,4.0,Bacon,155
+235,Product 235,cat_30,10,4.0,Cabbage,222
+240,Product 240,cat_4,4,4.0,Pork,180
+241,Product 241,cat_5,4,4.0,Brussels sprouts,65
+247,Product 247,cat_16,4,4.0,Veal,94
+249,Product 249,cat_16,5,4.0,Cucumbers,103
+250,Product 250,cat_16,14,4.0,Commercial brand vacuum-packed dinners,97
+253,Product 253,cat_10,7,4.0,Ham,83
+257,Product 257,cat_0,4,4.0,Leftovers,26
+258,Product 258,cat_31,4,4.0,Goat,121
+259,Product 259,cat_21,4,4.0,Beef,123
+261,Product 261,cat_4,4,4.0,Beef,142
+267,Product 267,cat_21,10,4.0,Beets,184
+273,Product 273,cat_15,4,4.0,Cooked shellfish,88
+276,Product 276,cat_8,8,4.0,Cranberry sauce,116
+279,Product 279,cat_26,4,4.0,Lamb,68
+280,Product 280,cat_4,4,4.0,Beef,142
+285,Product 285,cat_24,12,4.0,Radishes,203
+287,Product 287,cat_5,4,4.0,Brussels sprouts,65
+289,Product 289,cat_8,8,4.0,Cranberry sauce,116
+290,Product 290,cat_16,4,4.0,Cooked poultry dishes,105
+291,Product 291,cat_16,6,4.0,Salsa,98
+292,Product 292,cat_16,14,4.0,Hot dogs,104
+293,Product 293,cat_16,4,4.0,Rotisserie chicken,100
+294,Product 294,cat_16,4,4.0,Rotisserie chicken,100
+295,Product 295,cat_16,14,4.0,Turkey bacon,106
+296,Product 296,cat_16,5,4.0,Cucumbers,103
+298,Product 298,cat_8,4,4.0,Main dishes or meals,113
+300,Product 300,cat_20,7,4.0,Ham,24
+303,Product 303,cat_4,10,4.0,Spaghetti squash,10
+304,Product 304,cat_31,4,4.0,Pork,227
+306,Product 306,cat_7,4,4.0,Plantains,51
+310,Product 310,cat_16,4,4.0,Cooked poultry dishes,105
+318,Product 318,cat_20,2,4.0,Goose,197
+321,Product 321,cat_18,2,4.0,"Stuffed, raw chicken breasts",109
+335,Product 335,cat_21,7,4.0,Ham,76
+342,Product 342,cat_7,4,4.0,Plantains,51
+343,Product 343,cat_11,3,4.0,Crab legs,188
+344,Product 344,cat_16,4,4.0,Beef,95
+345,Product 345,cat_16,10,4.0,Prickly pear ,96
+348,Product 348,cat_30,10,4.0,Cabbage,222
+351,Product 351,cat_4,4,4.0,Beef,142
+354,Product 354,cat_4,10,4.0,Spaghetti squash,174
+359,Product 359,cat_20,4,4.0,Lamb,13
+362,Product 362,cat_7,4,4.0,Plantains,51
+363,Product 363,cat_4,4,4.0,Soy meat substitutes,77
+366,Product 366,cat_16,5,4.0,Cucumbers,103
+367,Product 367,cat_5,2,4.0,Chicken parts,67
+368,Product 368,cat_18,14,4.0,Commercial brand vacuum-packed dinners,112
+369,Product 369,cat_18,14,4.0,Commercial brand vacuum-packed dinners,112
+370,Product 370,cat_24,2,4.0,Turkey parts,199
+373,Product 373,cat_31,2,4.0,Giblets,22
+374,Product 374,cat_18,7,4.0,Ham,93
+379,Product 379,cat_29,4,4.0,Re-hydrated textured soy protein,231
+380,Product 380,cat_4,2,4.0,Pork,131
+381,Product 381,cat_28,2,4.0,Turkey,7
+385,Product 385,cat_18,4,4.0,Main dishes or meals,110
+386,Product 386,cat_31,10,4.0,Lettuce,128
+387,Product 387,cat_31,10,4.0,Lettuce,128
+389,Product 389,cat_5,4,4.0,Brussels sprouts,65
+396,Product 396,cat_7,4,4.0,Dough,52
+397,Product 397,cat_7,4,4.0,Dough,52
+403,Product 403,cat_16,14,4.0,Hot dogs,104
+404,Product 404,cat_7,4,4.0,Dough,52
+409,Product 409,cat_7,4,4.0,Plantains,51
+411,Product 411,cat_28,4,4.0,Bison,218
+413,Product 413,cat_24,2,4.0,Turkey parts,199
+414,Product 414,cat_7,4,4.0,Broth,42
+415,Product 415,cat_7,4,4.0,Broth,42
+416,Product 416,cat_24,8,4.0,Lemongrass,145
+419,Product 419,cat_24,3,4.0,Yuca/cassava,153
+420,Product 420,cat_24,8,4.0,Lemongrass,145
+422,Product 422,cat_16,7,4.0,Pate,101
+424,Product 424,cat_16,14,4.0,Commercial brand vacuum-packed dinners,97
+425,Product 425,cat_16,14,4.0,Hot dogs,104
+426,Product 426,cat_16,5,4.0,Cucumbers,103
+430,Product 430,cat_7,4,4.0,Lamb,48
+437,Product 437,cat_7,4,4.0,Main dishes or meals,50
+439,Product 439,cat_21,4,4.0,Beef,16
+441,Product 441,cat_5,4,4.0,Brussels sprouts,65
+452,Product 452,cat_29,5,4.0,Lettuce,60
+467,Product 467,cat_5,4,4.0,Brussels sprouts,65
+468,Product 468,cat_21,4,4.0,Beef,123
+469,Product 469,cat_24,4,4.0,Fish,159
+470,Product 470,cat_16,7,4.0,Pate,101
+473,Product 473,cat_7,4,4.0,Ham ,46
+474,Product 474,cat_27,4,4.0,Venison,3
+476,Product 476,cat_20,4,4.0,Cooked poultry dishes,140
+480,Product 480,cat_8,8,4.0,Cranberry sauce,116
+481,Product 481,cat_24,7,4.0,Zucchini,78
+486,Product 486,cat_20,4,4.0,Apricots,63
+487,Product 487,cat_11,14,4.0,Luncheon meat or poultry,182
+489,Product 489,cat_21,4,4.0,Beef,123
+491,Product 491,cat_4,10,4.0,Spaghetti squash,174
+496,Product 496,cat_16,7,4.0,Pate,101
+499,Product 499,cat_20,4,4.0,Pork,18
+500,Product 500,cat_4,10,4.0,Celery,179
+525,Product 525,cat_15,4,4.0,Cooked shellfish,88
+536,Product 536,cat_5,4,4.0,Brussels sprouts,65
+537,Product 537,cat_24,10,4.0,Spaghetti squash,139
+541,Product 541,cat_11,3,4.0,Crab legs,188
+543,Product 543,cat_17,3,4.0,Guava,194
+544,Product 544,cat_22,4,4.0,Leftovers,150
+547,Product 547,cat_8,6,4.0,Salsa,8
+548,Product 548,cat_11,14,4.0,Luncheon meat or poultry,182
+549,Product 549,cat_31,6,4.0,Lemon juice,230
+554,Product 554,cat_4,7,4.0,Ham,168
+556,Product 556,cat_16,4,4.0,Veal,94
+559,Product 559,cat_4,10,4.0,Celery,179
+560,Product 560,cat_18,4,4.0,Broth,86
+563,Product 563,cat_16,4,4.0,Cooked poultry dishes,105
+565,Product 565,cat_7,2,4.0,Pork,55
+567,Product 567,cat_20,6,4.0,Yuzu,59
+569,Product 569,cat_24,10,4.0,Spaghetti squash,139
+574,Product 574,cat_24,3,4.0,Yuca/cassava,153
+578,Product 578,cat_4,4,4.0,Beef,58
+580,Product 580,cat_29,5,4.0,Lettuce,60
+587,Product 587,cat_29,5,4.0,Lettuce,60
+592,Product 592,cat_15,5,4.0,Arugula,11
+596,Product 596,cat_29,5,4.0,Lettuce,60
+599,Product 599,cat_30,4,4.0,Vegetable soup,193
+600,Product 600,cat_29,10,4.0,Cream,157
+606,Product 606,cat_20,4,4.0,Cooked poultry dishes,140
+608,Product 608,cat_4,10,4.0,Spaghetti squash,174
+620,Product 620,cat_25,2,4.0,Lamb,209
+622,Product 622,cat_21,2,4.0,"Live clams, mussels, crab, and oysters",178
+627,Product 627,cat_13,3,4.0,Eggs,214
+628,Product 628,cat_21,4,4.0,Beef,16
+630,Product 630,cat_16,4,4.0,Rotisserie chicken,100
+631,Product 631,cat_16,5,4.0,Cucumbers,103
+632,Product 632,cat_16,6,4.0,Salsa,98
+633,Product 633,cat_16,4,4.0,Cooked poultry dishes,105
+634,Product 634,cat_16,7,4.0,Ham,99
+635,Product 635,cat_16,14,4.0,Hot dogs,104
+636,Product 636,cat_16,14,4.0,Turkey bacon,106
+638,Product 638,cat_16,4,4.0,Veal,94
+642,Product 642,cat_20,7,4.0,Ham,24
+644,Product 644,cat_23,4,4.0,Pork,17
+645,Product 645,cat_24,10,4.0,Spaghetti squash,139
+650,Product 650,cat_10,7,4.0,Grapes,160
+653,Product 653,cat_7,10,4.0,Cheese,54
+655,Product 655,cat_25,14,4.0,Cream cheese,213
+656,Product 656,cat_25,14,4.0,Cream cheese,213
+661,Product 661,cat_20,4,4.0,Cooked poultry dishes,140
+662,Product 662,cat_10,7,4.0,Ham,83
+663,Product 663,cat_10,4,4.0,"Peaches, nectarines, plums, pears, sapote",186
+665,Product 665,cat_4,4,4.0,Ham ,167
+666,Product 666,cat_21,4,4.0,Beef,123
+668,Product 668,cat_25,14,4.0,Cream cheese,213
+669,Product 669,cat_30,4,4.0,Vegetable soup,193
+670,Product 670,cat_31,4,4.0,Pork,227
+672,Product 672,cat_10,10,4.0,"Artichokes, whole",173
+673,Product 673,cat_18,4,4.0,Broth,86
+676,Product 676,cat_24,10,4.0,Spaghetti squash,139
+682,Product 682,cat_10,10,4.0,"Artichokes, whole",173
+683,Product 683,cat_31,6,4.0,Lemon juice,230
+684,Product 684,cat_15,4,4.0,Cooked shellfish,88
+686,Product 686,cat_0,7,4.0,Kefir,221
+688,Product 688,cat_31,6,4.0,Lemon juice,230
+689,Product 689,cat_31,6,4.0,Lemon juice,230
+690,Product 690,cat_10,4,4.0,Beef,12
+691,Product 691,cat_21,2,4.0,Rabbit,19
+692,Product 692,cat_21,2,4.0,Rabbit,19
+693,Product 693,cat_10,4,4.0,Kale,72
+694,Product 694,cat_5,4,4.0,Brussels sprouts,65
+698,Product 698,cat_15,5,4.0,Arugula,11
+699,Product 699,cat_30,2,4.0,Scallops,191
+704,Product 704,cat_4,4,4.0,Beef,58
+705,Product 705,cat_7,4,4.0,Broth,42
+706,Product 706,cat_27,4,4.0,Ham,0
+707,Product 707,cat_7,4,4.0,Broth,42
+711,Product 711,cat_27,2,4.0,Chicken parts,126
+712,Product 712,cat_24,2,4.0,Turkey parts,199
+715,Product 715,cat_10,14,4.0,Melons,190
+716,Product 716,cat_31,5,4.0,Arugula,192
+717,Product 717,cat_16,5,4.0,Cucumbers,103
+719,Product 719,cat_10,4,4.0,Avocados,205
+728,Product 728,cat_20,10,4.0,Cantaloupe,74
+729,Product 729,cat_10,4,4.0,Avocados,205
+736,Product 736,cat_5,4,4.0,Brussels sprouts,65
+738,Product 738,cat_4,4,4.0,Pork,81
+740,Product 740,cat_29,5,4.0,Lettuce,60
+749,Product 749,cat_21,4,4.0,Beef,123
+752,Product 752,cat_16,4,4.0,Cooked poultry dishes,105
+757,Product 757,cat_20,14,4.0,Olives,183
+758,Product 758,cat_17,3,4.0,Guava,194
+760,Product 760,cat_10,4,4.0,Avocados,205
+763,Product 763,cat_18,4,4.0,Main dishes or meals,110
+764,Product 764,cat_18,4,4.0,Main dishes or meals,111
+765,Product 765,cat_18,14,4.0,Commercial brand vacuum-packed dinners,112
+768,Product 768,cat_5,2,4.0,Chicken parts,6
+769,Product 769,cat_20,2,4.0,Turkey parts,176
+771,Product 771,cat_21,4,4.0,Beef,123
+772,Product 772,cat_15,7,4.0,Ham,89
+774,Product 774,cat_4,4,4.0,Soy meat substitutes,77
+775,Product 775,cat_4,4,4.0,Ham ,167
+776,Product 776,cat_5,2,4.0,Chicken parts,67
+783,Product 783,cat_22,14,4.0,Commercial brand vacuum-packed dinners,56
+788,Product 788,cat_11,4,4.0,Honeydew,80
+789,Product 789,cat_17,3,4.0,Guava,194
+793,Product 793,cat_14,4,4.0,Beef,146
+796,Product 796,cat_4,2,4.0,Taro,1
+797,Product 797,cat_4,4,4.0,Dough,163
+802,Product 802,cat_5,2,4.0,Pheasant,66
+803,Product 803,cat_7,10,4.0,Cheese,54
+804,Product 804,cat_16,7,4.0,Pate,101
+806,Product 806,cat_21,10,4.0,Beets,184
+810,Product 810,cat_4,7,4.0,Ham,168
+816,Product 816,cat_27,4,4.0,Ham,0
+817,Product 817,cat_27,2,4.0,Chicken parts,126
+819,Product 819,cat_15,4,4.0,Beef,90
+822,Product 822,cat_20,14,4.0,Olives,183
+823,Product 823,cat_18,14,4.0,Commercial brand vacuum-packed dinners,112
+824,Product 824,cat_11,4,4.0,Pork,71
+825,Product 825,cat_18,7,4.0,Chicken broth/stock/consommé ,87
+826,Product 826,cat_7,4,4.0,Broth,42
+829,Product 829,cat_11,4,4.0,Pork,71
+830,Product 830,cat_7,5,4.0,Cucumbers,44
+831,Product 831,cat_24,4,4.0,Pork,129
+834,Product 834,cat_28,2,4.0,Lamb,154
+835,Product 835,cat_28,2,4.0,Lamb,154
+836,Product 836,cat_28,2,4.0,Lamb,154
+841,Product 841,cat_0,2,4.0,Bok choy,27
+843,Product 843,cat_4,4,4.0,Ham ,167
+845,Product 845,cat_24,2,4.0,Chicken parts,225
+847,Product 847,cat_20,4,4.0,Egg dishes,229
+848,Product 848,cat_24,8,4.0,Lemongrass,145
+853,Product 853,cat_8,8,4.0,Cranberry sauce,116
+855,Product 855,cat_5,4,4.0,Brussels sprouts,65
+858,Product 858,cat_15,5,4.0,Arugula,11
+860,Product 860,cat_5,2,4.0,Pheasant,66

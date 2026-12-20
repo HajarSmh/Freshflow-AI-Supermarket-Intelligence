@@ -1,0 +1,6 @@
+# Dépendances pour les scripts lancés sur la machine hôte (hors Docker)
+pandas>=2.0
+pyarrow>=14.0
+numpy>=1.24
+matplotlib>=3.7
+psycopg2-binary>=2.9

@@ -1,0 +1,245 @@
+# FreshFlow - stack locale
+#   make up        -> coeur (Kafka, Debezium, Postgres, MinIO, Spark)
+#   make up-mlops  -> + Airflow, MLflow
+#   make up-viz    -> + Superset, Grafana
+# DAGs Airflow, dashboards Grafana provisionnés, comptes MinIO à droits limités, chiffrement au repos.
+# Les variables secrètes viennent du fichier .env (modèle : .env.example). Aucune valeur secrète dans ce fichier.
+name: freshflow
+
+x-env: &env
+  env_file: .env
+
+services:
+  # ------------------------------------------------------------------ KAFKA
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: kafka
+    ports: ["29092:29092"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    volumes: [kafka_data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  kafka-init:
+    image: apache/kafka:3.8.0
+    depends_on:
+      kafka: {condition: service_healthy}
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        for t in sales.raw sensors.raw; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic $$t --partitions 3 --replication-factor 1
+        done
+    restart: "no"
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    ports: ["8085:8080"]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: freshflow
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_KAFKACONNECT_0_NAME: debezium
+      KAFKA_CLUSTERS_0_KAFKACONNECT_0_ADDRESS: http://connect:8083
+    depends_on:
+      kafka: {condition: service_healthy}
+
+  connect:
+    image: quay.io/debezium/connect:2.7.3.Final
+    ports: ["8083:8083"]
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: debezium
+      CONFIG_STORAGE_TOPIC: connect_configs
+      OFFSET_STORAGE_TOPIC: connect_offsets
+      STATUS_STORAGE_TOPIC: connect_statuses
+    depends_on:
+      kafka: {condition: service_healthy}
+      postgres-source: {condition: service_healthy}
+
+  # ------------------------------------------------------------- POSTGRES
+  postgres-source:
+    image: postgres:16
+    container_name: postgres-source
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_wal_senders=4", "-c", "max_replication_slots=4"]
+    environment:
+      POSTGRES_USER: ${SRC_PG_USER}
+      POSTGRES_PASSWORD: ${SRC_PG_PASSWORD}
+      POSTGRES_DB: ${SRC_PG_DB}
+    ports: ["5433:5432"]
+    volumes:
+      - pg_source_data:/var/lib/postgresql/data
+      - ./docker/postgres-source/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SRC_PG_USER} -d ${SRC_PG_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-meta:
+    image: postgres:16
+    container_name: postgres-meta
+    environment:
+      POSTGRES_USER: ${META_PG_USER}
+      POSTGRES_PASSWORD: ${META_PG_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - pg_meta_data:/var/lib/postgresql/data
+      - ./docker/postgres-meta/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${META_PG_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ----------------------------------------------------------------- MINIO
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_KMS_SECRET_KEY: ${MINIO_KMS_SECRET_KEY:-}        # clé de chiffrement au repos (SSE-S3) ; vide = pas de chiffrement
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio_data:/data]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio: {condition: service_healthy}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD} &&
+        mc mb --ignore-existing local/bronze local/silver local/gold local/mlflow local/checkpoints
+    restart: "no"
+
+  # Phase 8 : comptes MinIO à droits limités (ingénieur, analyste, MLOps) + chiffrement SSE-S3 des buckets
+  governance-init:
+    image: minio/mc:latest
+    depends_on:
+      minio-init: {condition: service_completed_successfully}
+    env_file: .env
+    volumes: ["./governance/minio:/governance:ro"]
+    entrypoint: ["/bin/sh", "/governance/setup_minio.sh"]
+    restart: "no"
+
+  # ----------------------------------------------------------------- SPARK
+  spark-master:
+    build: ./docker/spark
+    image: freshflow/spark:3.5.3
+    container_name: spark-master
+    <<: *env
+    environment: &lake_account
+      MINIO_ACCESS_KEY: ${LAKE_ENGINEER_USER:-}            # les jobs n'utilisent plus le compte racine MinIO
+      MINIO_SECRET_KEY: ${LAKE_ENGINEER_PASSWORD:-}
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
+    ports: ["8081:8080", "7077:7077"]
+    volumes: &sparkvols
+      - ./src:/opt/freshflow/src
+      - ./data:/opt/freshflow/data
+
+  spark-worker:
+    image: freshflow/spark:3.5.3
+    <<: *env
+    environment: *lake_account
+    depends_on: [spark-master]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--cores", "2", "--memory", "3g"]
+    volumes: *sparkvols
+
+  # ---------------------------------------------------- MLOPS (profil mlops)
+  mlflow:
+    profiles: ["mlops"]
+    build: ./docker/mlflow
+    ports: ["5000:5000"]
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${LAKE_MLOPS_USER:-${MINIO_ROOT_USER}}
+      AWS_SECRET_ACCESS_KEY: ${LAKE_MLOPS_PASSWORD:-${MINIO_ROOT_PASSWORD}}
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql://${META_PG_USER}:${META_PG_PASSWORD}@postgres-meta:5432/mlflow
+      --default-artifact-root s3://mlflow/
+    depends_on:
+      postgres-meta: {condition: service_healthy}
+      minio-init: {condition: service_completed_successfully}
+
+  airflow:
+    profiles: ["mlops"]
+    image: apache/airflow:2.10.3
+    ports: ["8080:8080"]
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${META_PG_USER}:${META_PG_PASSWORD}@postgres-meta:5432/airflow
+      FRESHFLOW_SPARK_EXEC: "docker exec spark-master"      # nom du conteneur Spark : voir « docker ps »
+      FRESHFLOW_SPARK_MASTER: "spark://spark-master:7077"
+      FRESHFLOW_SRC: "/opt/freshflow/src"
+      # FRESHFLOW_JDBC_PACKAGES: "org.postgresql:postgresql:42.7.4"   # si le pilote JDBC n'est pas dans l'image Spark
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/freshflow/src
+      - /var/run/docker.sock:/var/run/docker.sock           # « docker exec » vers spark-master (le CLI docker doit être dans l'image Airflow)
+    command: >
+      bash -c "airflow db migrate &&
+      airflow users create --username admin --password admin --firstname Fresh --lastname Flow --role Admin --email admin@freshflow.local || true;
+      airflow scheduler & exec airflow webserver"
+    depends_on:
+      postgres-meta: {condition: service_healthy}
+
+  # ------------------------------------------------------ VISU (profil viz)
+  superset:
+    profiles: ["viz"]
+    image: apache/superset:4.1.1
+    ports: ["8088:8088"]
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    volumes:
+      - ./docker/superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - superset_home:/app/superset_home
+    command: >
+      bash -c "superset db upgrade &&
+      superset fab create-admin --username admin --firstname Fresh --lastname Flow --email admin@freshflow.local --password admin || true;
+      superset init && /usr/bin/run-server.sh"
+
+  grafana:
+    profiles: ["viz"]
+    image: grafana/grafana:11.3.0
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}      # définir GRAFANA_ADMIN_PASSWORD dans .env
+      GRAFANA_DB_USER: ${GRAFANA_DB_USER:-grafana_ro}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:-}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./dashboards/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+volumes:
+  kafka_data:
+  pg_source_data:
+  pg_meta_data:
+  minio_data:
+  superset_home:
+  grafana_data:

@@ -1,0 +1,19 @@
+{
+  "name": "freshflow-postgres-source",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres-source",
+    "database.port": "5432",
+    "database.user": "freshflow",
+    "database.password": "freshflow",
+    "database.dbname": "freshflow",
+    "topic.prefix": "cdc",
+    "schema.include.list": "retail",
+    "table.include.list": "retail.dim_store,retail.dim_product,retail.lot,retail.stock_snapshot,retail.write_off",
+    "slot.name": "freshflow_slot",
+    "publication.autocreate.mode": "filtered",
+    "snapshot.mode": "initial",
+    "decimal.handling.mode": "double"
+  }
+}
